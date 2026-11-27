@@ -13,3 +13,7 @@ def about():
 @app.route("/contact")
 def contact():
     return "this is the contact page"
+
+@app.route("/trips")
+def trips():
+    return render_template("trips.html")
