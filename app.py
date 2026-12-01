@@ -13,3 +13,7 @@ def about():
 @app.route("/trips")
 def trips():
     return render_template("trips.html")
+
+
+if __name__ == "__main__":
+    app.run(debug=True)
