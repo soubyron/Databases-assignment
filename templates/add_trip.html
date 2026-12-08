@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Plan a new trip</h1>
+<p>Enter your travel details below.</p>
+
+<form method="POST">
+    <label for="destination">Destination:</label>
+    <input type="text" id="destination" name="destination" required>
+
+    <label for="departure_date">Departure Date:</label>
+    <input type="date" id="departure_date" name="departure_date" required>
+
+    <label for="return_date">Return Date:</label>
+    <input type="date" id="return_date" name="return_date" required>
+
+    <label for="travel_status">Travel Status:</label>
+
+    <select id="travel_status" name="travel_status" required>
+        <option value="Planned">Planned</option>
+        <option value="Ongoing">Ongoing</option>
+        <option value="Completed">Completed</option>
+    </select>
+
+    <button type="submit">Add Trip</button>
+</form>
+
+{% endblock %}

@@ -1,4 +1,4 @@
-from flask import Flask, render_template
+from flask import Flask, render_template, request, redirect, url_for
 from sqlalchemy import create_engine
 from sqlalchemy.orm import Session
 from models import Base, Trip, ChecklistItem
@@ -30,7 +30,37 @@ def about():
 
 @app.route("/trips")
 def trips():
-    return render_template("trips.html")
+    with Session(engine) as session:
+        all_trips = session.query(Trip).all()
+
+    return render_template("trips.html", trips= all_trips)
+
+@app.route("/add-trip", methods=["GET", "POST"])
+def add_trip():
+    if request.method == "POST":
+        destination = request.form.get("destination")
+        departure_date = request.form.get("departure_date")
+        return_date = request.form.get("return_date")
+        travel_status = request.form.get("travel_status")
+
+        departure_date = date.fromisoformat(departure_date)
+        return_date = date.fromisoformat(return_date)
+
+        new_trip = Trip(
+            destination=destination,
+            departure_date=departure_date,
+            return_date=return_date,
+            travel_status=travel_status
+            )
+
+        with Session(engine) as session:
+          session.add(new_trip)
+          session.commit()
+
+
+        return redirect(url_for("trips"))
+
+    return render_template("add_trip.html")
 
 
 if __name__ == "__main__":

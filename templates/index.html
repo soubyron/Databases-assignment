@@ -5,7 +5,7 @@
 <h1>Welcome, {{ username }}!</h1>
 <p>Plan your trips and keep track of everything you need for your journey</p>
 
-<button type="button">Plan a trip</button>
-<button type="button">My trips</button>
+<a href="{{ url_for('add_trip') }}">Plan a trip</a>
+<a href="{{ url_for('trips') }}" class="button">My trips</a>
 
 {% endblock %}

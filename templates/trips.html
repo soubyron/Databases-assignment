@@ -5,4 +5,14 @@
      <h1>My trips</h1>
      <p>Plan and organise your trips</p>
 
+
+    {% for trip in trips %}
+        <div class="trip-card">
+            <h2>{{ trip.destination }}</h2>
+            <p>Departure: {{ trip.departure_date }}</p>
+            <p>Return: {{ trip.return_date }}</p>
+            <p>Status: {{ trip.travel_status }}</p>
+        </div>
+    {% endfor %}
+
 {% endblock %}
