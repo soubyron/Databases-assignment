@@ -35,6 +35,43 @@ def trips():
 
     return render_template("trips.html", trips= all_trips)
 
+
+@app.route("/trips/<int:trip_id>", methods= ["GET", "POST"])
+def trip_details(trip_id):
+    with Session(engine) as session:
+        trip = session.get(Trip, trip_id)
+
+        if trip is None:
+          return "Trip cannot be found", 404
+
+        if request.method == "POST":
+          item_name = request.form.get("item_name")
+
+          new_item = ChecklistItem(item_name=item_name)
+
+          trip.checklist_items.append(new_item)
+
+          session.commit()
+
+          return redirect(url_for("trip_details", trip_id=trip_id))
+
+        return render_template("trip_details.html", trip=trip)
+
+@app.route("/checklist/<int:item_id>/complete", methods=["POST"])
+def complete_item(item_id):
+    with Session(engine) as session:
+        item = session.get(ChecklistItem, item_id)
+
+        if item is None:
+            return "Checklist item not found", 404
+
+        item.completed = True
+        trip_id = item.trip_id
+
+        session.commit()
+
+    return redirect(url_for("trip_details", trip_id=trip_id))
+
 @app.route("/add-trip", methods=["GET", "POST"])
 def add_trip():
     if request.method == "POST":
@@ -45,6 +82,10 @@ def add_trip():
 
         departure_date = date.fromisoformat(departure_date)
         return_date = date.fromisoformat(return_date)
+
+        if return_date < departure_date:
+          error = "Return must be after departure date."
+          return render_template("add_trip.html", error=error)
 
         new_trip = Trip(
             destination=destination,
@@ -64,4 +105,4 @@ def add_trip():
 
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(debug=True, port= 5001)
