@@ -72,6 +72,67 @@ def complete_item(item_id):
 
     return redirect(url_for("trip_details", trip_id=trip_id))
 
+
+@app.route("/checklist/<int:item_id>/delete", methods=["POST"])
+def delete_item(item_id):
+    with Session(engine) as session:
+        item = session.get(ChecklistItem, item_id)
+
+        if item is None:
+            return "Checklist item not found", 404
+
+        trip_id = item.trip_id
+
+        session.delete(item)
+        session.commit()
+
+    return redirect(url_for("trip_details", trip_id=trip_id))
+
+
+@app.route("/trips/<int:trip_id>/edit", methods=["GET", "POST"])
+def edit_trip(trip_id):
+    with Session(engine) as session:
+        trip = session.get(Trip, trip_id)
+
+        if trip is None:
+            return "Trip not found", 404
+
+        if request.method == "POST":
+            trip.destination = request.form.get("destination")
+            trip.departure_date = date.fromisoformat(request.form.get("departure_date"))
+            trip.return_date = date.fromisoformat(request.form.get("return_date"))
+            trip.travel_status = request.form.get("travel_status")
+
+            if trip.return_date < trip.departure_date:
+                error = "Return date must be after departure date."
+                return render_template("edit_trip.html", trip=trip, error=error)
+
+            session.commit()
+
+            return redirect(url_for("trip_details", trip_id=trip_id))
+
+        return render_template("edit_trip.html", trip=trip)
+
+
+@app.route("/trips/<int:trip_id>/delete", methods=["POST"])
+def delete_trip(trip_id):
+    with Session(engine) as session:
+        trip = session.get(Trip, trip_id)
+
+        if trip is None:
+            return "Trip not found", 404
+
+        for item in trip.checklist_items:
+            session.delete(item)
+
+        session.delete(trip)
+        session.commit()
+
+    return redirect(url_for("trips"))
+
+
+
+
 @app.route("/add-trip", methods=["GET", "POST"])
 def add_trip():
     if request.method == "POST":
