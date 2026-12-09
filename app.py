@@ -45,17 +45,20 @@ def trip_details(trip_id):
           return "Trip cannot be found", 404
 
         if request.method == "POST":
-          item_name = request.form.get("item_name")
+           item_name = request.form.get("item_name", "").strip()
 
-          new_item = ChecklistItem(item_name=item_name)
+           if not item_name:
+            return "Checklist item cannot be empty", 400
 
-          trip.checklist_items.append(new_item)
+        new_item = ChecklistItem(item_name=item_name)
 
-          session.commit()
+        trip.checklist_items.append(new_item)
 
-          return redirect(url_for("trip_details", trip_id=trip_id))
+        session.commit()
 
-        return render_template("trip_details.html", trip=trip)
+        return redirect(url_for("trip_details", trip_id=trip_id))
+
+    return render_template("trip_details.html", trip=trip)
 
 @app.route("/checklist/<int:item_id>/complete", methods=["POST"])
 def complete_item(item_id):
@@ -136,7 +139,12 @@ def delete_trip(trip_id):
 @app.route("/add-trip", methods=["GET", "POST"])
 def add_trip():
     if request.method == "POST":
-        destination = request.form.get("destination")
+        destination = request.form.get("destination", "").strip()
+
+        if not destination:
+         error = "Destination cannot be empty."
+         return render_template("add_trip.html", error=error)
+
         departure_date = request.form.get("departure_date")
         return_date = request.form.get("return_date")
         travel_status = request.form.get("travel_status")
