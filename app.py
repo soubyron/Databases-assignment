@@ -50,15 +50,15 @@ def trip_details(trip_id):
            if not item_name:
             return "Checklist item cannot be empty", 400
 
-        new_item = ChecklistItem(item_name=item_name)
+           new_item = ChecklistItem(item_name=item_name)
 
-        trip.checklist_items.append(new_item)
+           trip.checklist_items.append(new_item)
 
-        session.commit()
+           session.commit()
 
-        return redirect(url_for("trip_details", trip_id=trip_id))
+           return redirect(url_for("trip_details", trip_id=trip_id))
 
-    return render_template("trip_details.html", trip=trip)
+        return render_template("trip_details.html", trip=trip)
 
 @app.route("/checklist/<int:item_id>/complete", methods=["POST"])
 def complete_item(item_id):
