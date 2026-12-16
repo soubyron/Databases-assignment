@@ -12,6 +12,10 @@ class Trip(Base):
     return_date = Column(Date, nullable=False)
     travel_status = Column(String(20), nullable=False)
 
+    image_url = Column(String(1000), nullable=True)
+    photographer = Column(String(200), nullable=True)
+    photographer_url = Column(String(500), nullable=True)
+
     checklist_items = relationship("ChecklistItem", back_populates="trip")
 
     def __repr__(self) -> str:
