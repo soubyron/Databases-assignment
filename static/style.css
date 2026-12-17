@@ -223,6 +223,51 @@ li {
     display: block;
 }
 
+.trip-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.trip-actions form {
+    width: auto;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+}
+
+.trip-actions .edit-button,
+.trip-actions .delete-button {
+    display: inline-block;
+    padding: 12px 20px;
+    border-radius: 6px;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+}
+
+.trip-actions .edit-button {
+    background-color: #2563eb;
+}
+
+.trip-actions .delete-button {
+    background-color: #dc2626;
+}
+
+.trip-actions .edit-button:hover {
+    background-color: #1d4ed8;
+}
+
+.trip-actions .delete-button:hover {
+    background-color: #b91c1c;
+}
+
 .photo-credit {
     font-size: 12px;
     color: #777;
