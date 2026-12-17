@@ -21,6 +21,51 @@ nav a:hover {
     color: #38bdf8;
 }
 
+/* Hero Section */
+.hero {
+    background-image: linear-gradient(
+        rgba(0, 0, 0, 0.45),
+        rgba(0, 0, 0, 0.45)
+    ), url("/static/hero-image.jpg");
+
+    background-size: cover;
+    background-position: center;
+    min-height: 500px;
+    border-radius: 15px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+    padding: 30px;
+    color: white;
+}
+
+.hero-content {
+    max-width: 700px;
+}
+
+.hero h1 {
+    font-size: 48px;
+    color: white;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 20px;
+    color: white;
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+.hero-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
 /* Main page content */
 
 h1 {
@@ -126,7 +171,6 @@ button:hover,
 }
 
 /* Checklist styling */
-
 .checklist-form {
     display: inline-block;
     padding: 0;
@@ -156,6 +200,19 @@ li {
         padding: 15px 20px;
         gap: 15px;
         flex-wrap: wrap;
+    }
+
+    .hero {
+        min-height: 400px;
+        padding: 20px;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .hero p {
+        font-size: 16px;
     }
 
     .container {
