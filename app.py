@@ -5,10 +5,12 @@ from models import Base, Trip, ChecklistItem
 import os
 from dotenv import load_dotenv
 from datetime import date
+import requests
 
 app = Flask(__name__)
 
 load_dotenv()
+unsplash_key = os.getenv("UNSPLASH_ACCESS_KEY")
 
 connection_string = os.getenv("DATABASE_URL")
 engine = create_engine(connection_string, echo=True)
@@ -19,6 +21,37 @@ with engine.connect() as connection:
     print("Connected to PostgreSQL successfully!")
 
 app.config["SQLALCHEMY_DATABASE_URI"] = os.getenv("DATABASE_URL")
+
+def get_destination_image(destination):
+    url = "https://api.unsplash.com/search/photos"
+
+    params = {
+        "query": destination + " travel",
+        "client_id": unsplash_key,
+        "per_page": 1,
+        "orientation": "landscape"
+    }
+
+    try:
+        response = requests.get(url, params=params, timeout=10)
+
+        if response.status_code == 200:
+            data = response.json()
+
+            if data["results"]:
+                photo = data["results"][0]
+
+                return {
+                    "image_url": photo["urls"]["regular"],
+                    "photographer": photo["user"]["name"],
+                    "photographer_url": photo["user"]["links"]["html"]
+                }
+
+    except requests.exceptions.RequestException:
+        return None
+
+    return None
+
 
 @app.route("/")
 def home():
@@ -94,25 +127,29 @@ def edit_trip(trip_id):
     with Session(engine) as session:
         trip = session.get(Trip, trip_id)
 
-        if trip is None:
+        if not trip:
             return "Trip not found", 404
 
         if request.method == "POST":
-            trip.destination = request.form.get("destination")
+            destination = request.form.get("destination")
+
+            if trip.destination != destination or not trip.image_url:
+                image_data = get_destination_image(destination)
+
+                trip.image_url = image_data["image_url"] if image_data else None
+                trip.photographer = image_data["photographer"] if image_data else None
+                trip.photographer_url = image_data["photographer_url"] if image_data else None
+
+            trip.destination = destination
             trip.departure_date = date.fromisoformat(request.form.get("departure_date"))
             trip.return_date = date.fromisoformat(request.form.get("return_date"))
             trip.travel_status = request.form.get("travel_status")
 
-            if trip.return_date < trip.departure_date:
-                error = "Return date must be after departure date."
-                return render_template("edit_trip.html", trip=trip, error=error)
-
             session.commit()
 
-            return redirect(url_for("trip_details", trip_id=trip_id))
+            return redirect(url_for("trip_details", trip_id=trip.id))
 
         return render_template("edit_trip.html", trip=trip)
-
 
 @app.route("/trips/<int:trip_id>/delete", methods=["POST"])
 def delete_trip(trip_id):
@@ -129,7 +166,6 @@ def delete_trip(trip_id):
         session.commit()
 
     return redirect(url_for("trips"))
-
 
 
 
@@ -153,11 +189,16 @@ def add_trip():
           error = "Return must be after departure date."
           return render_template("add_trip.html", error=error)
 
+
+        image_data = get_destination_image(destination)
         new_trip = Trip(
             destination=destination,
             departure_date=departure_date,
             return_date=return_date,
-            travel_status=travel_status
+            travel_status=travel_status,
+            image_url=image_data["image_url"] if image_data else None,
+            photographer=image_data["photographer"] if image_data else None,
+            photographer_url=image_data["photographer_url"] if image_data else None
             )
 
         with Session(engine) as session:

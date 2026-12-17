@@ -8,11 +8,14 @@
 <p>Return: {{ trip.return_date }}</p>
 <p>Status: {{ trip.travel_status }}</p>
 
-<a href="{{ url_for('edit_trip', trip_id=trip.id) }}">Edit Trip</a>
+<div class="trip-actions">
+    <a href="{{ url_for('edit_trip', trip_id=trip.id) }}" class="edit-button">Edit Trip</a>
 
-<form action="{{ url_for('delete_trip', trip_id=trip.id) }}" method="POST">
-    <button type="submit">Delete Trip</button>
-</form>
+    <form action="{{ url_for('delete_trip', trip_id=trip.id) }}" method="POST">
+        <button type="submit" class="delete-button">Delete Trip</button>
+    </form>
+
+</div>
 
 <h2>Travel Checklist</h2>
 <form method="POST">
@@ -35,14 +38,16 @@
         {% else %}
         - Not Completed
 
-        <form class="checklist-form" action= "{{ url_for('complete_item', item_id=item.id) }}" method="POST">
+        <form class="checklist-form" action="{{ url_for('complete_item', item_id=item.id) }}" method="POST">
             <button type="submit">Mark Completed</button>
         </form>
         {% endif %}
 
-        <form class="checklist-form" action= "{{ url_for('delete_item', item_id=item.id) }}" method="POST">
+        <form class="checklist-form" action="{{ url_for('delete_item', item_id=item.id) }}" method="POST">
             <button type="submit">Delete</button>
         </form>
+
+
     </li>
     {% endfor %}
 </ul>

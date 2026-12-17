@@ -23,10 +23,8 @@ nav a:hover {
 
 /* Hero Section */
 .hero {
-    background-image: linear-gradient(
-        rgba(0, 0, 0, 0.45),
-        rgba(0, 0, 0, 0.45)
-    ), url("/static/hero-image.jpg");
+    background-image: linear-gradient(rgba(0, 0, 0, 0.45),
+            rgba(0, 0, 0, 0.45)), url("/static/hero-image.jpg");
 
     background-size: cover;
     background-position: center;
@@ -67,7 +65,6 @@ nav a:hover {
 }
 
 /* Main page content */
-
 h1 {
     color: #1e293b;
     margin-bottom: 10px;
@@ -83,14 +80,15 @@ p {
 }
 
 /* Trip cards */
-
 .trip-card {
     background-color: white;
-    padding: 25px;
+    padding: 16px;
     margin: 20px 0;
-    border-radius: 10px;
+    border-radius: 12px;
     border: 1px solid #e2e8f0;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    width: 100%;
+    box-sizing: border-box;
 }
 
 .trip-card h2 {
@@ -109,6 +107,14 @@ p {
     text-decoration: underline;
 }
 
+.trips-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 320px));
+    gap: 24px;
+    justify-content: center;
+}
+
+
 .container {
     max-width: 1100px;
     margin: 40px auto;
@@ -116,7 +122,6 @@ p {
 }
 
 /* Forms */
-
 form {
     background-color: white;
     padding: 25px;
@@ -149,8 +154,24 @@ select:focus {
     border-color: #0284c7;
 }
 
-/* Buttons */
+.trip-actions form {
+    margin: 0;
+    padding: 0;
+    width: auto;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+}
 
+.trip-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+
+/* Buttons */
 button,
 .button {
     display: inline-block;
@@ -193,8 +214,25 @@ li {
     color: #334155;
 }
 
-/* Mobile responsiveness */
+/* Trip images */
+.trip-image {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 10px;
+    display: block;
+}
 
+.photo-credit {
+    font-size: 12px;
+    color: #777;
+}
+
+.photo-credit a {
+    color: #777;
+}
+
+/* Mobile responsiveness */
 @media (max-width: 600px) {
     nav {
         padding: 15px 20px;
