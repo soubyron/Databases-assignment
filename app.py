@@ -22,11 +22,11 @@ app.config["SQLALCHEMY_DATABASE_URI"] = os.getenv("DATABASE_URL")
 
 @app.route("/")
 def home():
-    return render_template("index.html", username="Ariello")
+    return render_template("index.html", username="Traveller")
 
 @app.route("/about")
 def about():
-    return render_template("about.html", username="Ariello")
+    return render_template("about.html", username="Traveller")
 
 @app.route("/trips")
 def trips():

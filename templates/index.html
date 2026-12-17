@@ -2,10 +2,25 @@
 
 {% block content %}
 
-<h1>Welcome, {{ username }}!</h1>
-<p>Plan your trips and keep track of everything you need for your journey</p>
+<section class="hero">
+    <div class="hero-content">
 
-<a href="{{ url_for('add_trip') }}" class="button">Plan a Trip</a>
-<a href="{{ url_for('trips') }}" class="button">My trips</a>
+        <h1>Welcome, {{ username }}!</h1>
+
+        <p>Plan your trips and keep track of everything
+            you need for your journey.</p>
+
+        <div class="hero-buttons">
+            <a href="{{ url_for('add_trip') }}" class="button">
+                Plan a Trip
+            </a>
+
+            <a href="{{ url_for('trips') }}" class="button">
+                My Trips
+            </a>
+        </div>
+
+    </div>
+</section>
 
 {% endblock %}
